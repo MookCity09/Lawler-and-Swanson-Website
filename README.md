@@ -12,7 +12,7 @@ in the same folder. The originals are not loaded by any page and don't need to b
 | `team-group.jpg` | `Group` | Home, The staff |
 | `office-amy-sign.jpg` | `OutsideAmy` | About, Who We Are |
 | `office-front-wide.jpg` (and `-1000`) | `Outside1` | About, wide photo |
-| `staff-*.jpg` | `AmyFAV`, `JodiFAV`, `DebFAV`, `JoshFAV` | Attorney & Staff |
+| `staff-*.jpg` | `AmyFAV`, `JodiFAV1`, `DebFAV`, `JoshFAV` | Attorney & Staff |
 | `office-sign-closeup.jpg` | `Outside6` | Attorney & Staff, In Memoriam |
 | `office-street-view.jpg` | `Outside3` | Contact, beside the map |
 | `social-share.jpg` | `Outside6` | Preview image when a page is shared |

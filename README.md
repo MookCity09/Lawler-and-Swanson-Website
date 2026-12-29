@@ -1,5 +1,12 @@
 # Lawler-and-Swanson-Website
 
+## Page addresses
+
+Links use short addresses (`about`, not `about.html`; the home page is `/`). GitHub Pages serves `about.html` at
+`/about` automatically, so the files keep their names. On another host, turn on extensionless URLs first.
+Opening the files directly from a computer won't follow links between pages; use a local web server that
+supports extensionless URLs.
+
 ## Photos
 
 The pages use web-sized copies, cropped from the full-size originals (`AmyFAV.jpg`, `Outside1.jpg` and so on)

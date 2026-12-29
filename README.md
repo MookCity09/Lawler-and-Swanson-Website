@@ -18,7 +18,7 @@ in the same folder. The originals are not loaded by any page and don't need to b
 | `office-corner.jpg` | `Outside4` | Home, About the Firm |
 | `team-group.jpg` | `Group` | Home, The staff |
 | `office-amy-sign.jpg` | `OutsideAmy` | About, Who We Are |
-| `office-front-wide.jpg` (and `-1000`) | `Outside1` | About, wide photo |
+| `office-front-wide.jpg` (and `-1000`) | `Outside1` | About, above the closing call panel |
 | `staff-*.jpg` | `AmyFAV`, `JodiFAV1`, `DebFAV`, `JoshFAV` | Attorney & Staff |
 | `office-sign-closeup.jpg` | `Outside6` | Attorney & Staff, In Memoriam |
 | `office-street-view.jpg` | `Outside3` | Contact, beside the map |

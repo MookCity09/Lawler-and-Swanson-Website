@@ -193,10 +193,7 @@ p { margin: 0; }
 .furrows path.top { stroke: var(--maroon-3); }
 .furrows path.fill { fill: var(--tan-bg); stroke: none; }
 
-/* Offset outline behind a portrait, traced like a property boundary with a marker at each corner.
-   HEADSHOTS: these portrait styles (.portrait, .pic, .bounds, .frame) are not used while the photos
-   are pending. They stay here so the headshot can go straight back in; see the HTML comment in the
-   "profile" section of index.html and the "attorney" section of staff.html for the exact markup. */
+/* Offset outline behind a portrait, traced like a property boundary with a marker at each corner. */
 .pic { position: relative; isolation: isolate; }
 .frame { position: relative; overflow: hidden; background: var(--ink); }
 .frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
@@ -222,6 +219,10 @@ p { margin: 0; }
 .photo { margin: 0; }
 .photo .frame { background: var(--paper-2); }
 .photo .frame img { aspect-ratio: 3 / 2; }
+.photo.tall .frame img { aspect-ratio: 4 / 5; }
+.photo.full .frame img { aspect-ratio: 3 / 4; }
+.photo.wide .frame img { aspect-ratio: 20 / 9; }
+.wide-photo { margin-top: var(--s6); }
 .photo figcaption { position: relative; font-size: 12.5px; color: var(--muted); padding: 10px 0; }
 
 /* Practice icons (shared by the home list, About and Practice Areas) */
@@ -328,7 +329,6 @@ p { margin: 0; }
    Split block (text beside a photo)
    ========================================================================== */
 .split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
-.split.flip { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
 .split h2 { font-size: clamp(32px, 3vw, 44px); margin-bottom: var(--s3); }
 .split p { color: var(--muted); }
 .split p + p { margin-top: var(--s2); }
@@ -358,9 +358,6 @@ p { margin: 0; }
 
 /* ==========================================================================
    People
-   HEADSHOTS: .team, .shot and .cap are the photo-card styles for the staff, unused while the photos
-   are pending (the staff currently use the text-only .values.people cards below). See the HTML
-   comment above each staff grid in index.html and staff.html for how to switch back.
    ========================================================================== */
 .team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); }
 .shot { position: relative; overflow: hidden; background: var(--ink); }
@@ -380,20 +377,18 @@ p { margin: 0; }
 .tags li { padding: 8px 14px; border: 1px solid var(--rule-2); font-size: 14.5px; background: var(--card); }
 .block + .block { margin-top: var(--s5); }
 .block h3 { font-size: 24px; margin-bottom: var(--s2); }
-/* Text-only attorney sections while her headshot is pending: introduction on the left,
-   credentials (and on the staff page, memberships and the call button) on the right */
-.profile.no-photo .wrap, .attorney.no-photo .wrap { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: start; }
-.no-photo .side { padding-top: 46px; }
-.no-photo .side .creds-list { margin-top: 0; }
-.no-photo .side .block:first-of-type { margin-top: var(--s4); }
-
-/* Staff cards without photos reuse the values card: a short maroon rule draws above each name */
-.values.people h3 { font-size: 25px; }
-.values.people p { font-size: 15.5px; }
+/* Home: the group photo beside a short list of the staff */
+.roster article { padding: var(--s3) 0; border-top: 1px solid var(--rule-2); }
+.roster article:first-child { padding-top: 0; border-top: 0; }
+.roster article:last-child { padding-bottom: 0; }
+.roster .r { font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--maroon); }
+.roster h3 { font-size: 25px; margin: 6px 0 var(--s1); }
+.roster p { font-size: 15.5px; }
 
 /* In memoriam */
+.memorial .photo .frame img { aspect-ratio: 5 / 3; }
 .memorial { text-align: center; }
-.memorial .wrap { max-width: 760px; }
+.memorial .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
 .orn { display: flex; align-items: center; justify-content: center; gap: 18px; color: var(--maroon); margin-bottom: var(--s3); font-size: 15px; }
 .orn::before, .orn::after { content: ""; width: 90px; height: 1px; background: var(--rule-2); }
 .orn::before { transform-origin: right; }
@@ -483,7 +478,10 @@ p { margin: 0; }
 .copy-btn.copied .ok { display: inline-block; width: 14px; height: 14px; margin-left: 6px; vertical-align: -2px; }
 .copy-btn.copied .ok path { animation: draw .5s var(--ease-ink) both; }
 .map { margin: 0; }
-.map .frame { background: var(--paper-2); border: 1px solid var(--rule); aspect-ratio: 16 / 7; min-height: 320px; }
+/* Contact: the building beside the map, at matching heights */
+.find-us { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 40px); align-items: start; }
+.find-us figcaption { display: flex; align-items: center; min-height: 52px; }
+.map .frame { background: var(--paper-2); border: 1px solid var(--rule); aspect-ratio: 3 / 2; }
 .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.35) sepia(.12); transition: filter .6s var(--ease); }
 .map .frame:hover iframe, .map .frame:focus-within iframe { filter: none; }
 .map figcaption { position: relative; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); padding: 10px 0; }
@@ -727,9 +725,9 @@ p { margin: 0; }
   .facts div:nth-child(3) { padding-left: 0; }
   .facts div:nth-child(3)::before { display: none; }
   .facts div:nth-child(n+3) { border-top: 1px solid var(--rule); }
-  .profile .wrap, .attorney .wrap, .profile.no-photo .wrap, .attorney.no-photo .wrap, .split, .split.flip, .work .wrap, .practice-layout, .contact-grid { grid-template-columns: 1fr; }
-  .no-photo .side { padding-top: 0; }
-  .portrait { max-width: 440px; }
+  .profile .wrap, .attorney .wrap, .split, .work .wrap, .memorial .wrap, .find-us, .practice-layout, .contact-grid { grid-template-columns: 1fr; }
+  .portrait, .photo.tall, .photo.full { max-width: 440px; }
+  .wide-photo { margin-top: var(--s5); }
   .attorney .portrait, .toc { position: static; }
   .toc ul { display: flex; flex-wrap: wrap; gap: 8px; border: 0; }
   .toc a:not(.btn) { border: 1px solid var(--rule-2); padding: 8px 14px; margin: 0; font-size: 14px; background: var(--card); min-height: 44px; display: inline-flex; align-items: center; }
@@ -739,11 +737,13 @@ p { margin: 0; }
   .steps .track { display: none; }
   .step { border-top: 1px solid var(--rule); }
   .band-dark .step { border-top-color: rgba(230, 192, 180, .22); }
-  .team, .values { grid-template-columns: 1fr 1fr; }
-  .values.people { grid-template-columns: 1fr; max-width: 640px; }
+  .values { grid-template-columns: 1fr 1fr; }
   .close .panel { grid-template-columns: 1fr; }
   .close .right { text-align: left; }
   .site-footer ul a { display: inline-block; padding: 8px 0; }
+}
+@media (max-width: 700px) {
+  .team { grid-template-columns: 1fr; max-width: 440px; gap: var(--s5); }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }
@@ -758,7 +758,7 @@ p { margin: 0; }
   .creds-list li { grid-template-columns: 1fr; gap: 2px; }
   .plist a { grid-template-columns: 44px 1fr 20px; gap: var(--s2); }
   .plist .ic { width: 40px; height: 40px; }
-  .team, .values, .bullets, .site-footer .cols { grid-template-columns: 1fr; }
+  .values, .bullets, .site-footer .cols { grid-template-columns: 1fr; }
   .big-call { padding: 18px; gap: 12px; }
   .map .frame { aspect-ratio: auto; height: 340px; }
 }

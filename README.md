@@ -1,26 +1,24 @@
 # Lawler-and-Swanson-Website
 
-## Staff headshots
+## Photos
 
-The headshots are not on the site yet, so the pages currently show the attorney and staff sections
-without photos (no placeholder boxes). The placeholder image files are kept in `images/` so the
-file names are settled:
+The pages use web-sized copies, cropped from the full-size originals (`AmyFAV.jpg`, `Outside1.jpg` and so on)
+in the same folder. The originals are not loaded by any page and don't need to be uploaded to a web host.
 
-- `images/staff-amy-swanson.jpg`
-- `images/staff-jodie-jensen-scoles.jpg`
-- `images/staff-debra-oelmann.jpg`
-- `images/staff-joshua-haan.jpg`
+| File in `images/` | Original | Where it appears |
+| --- | --- | --- |
+| `amy-swanson-desk.jpg` | `Amy5` | Home, Meet Your Attorney |
+| `office-corner.jpg` | `Outside4` | Home, About the Firm |
+| `team-group.jpg` | `Group` | Home, The staff |
+| `office-amy-sign.jpg` | `OutsideAmy` | About, Who We Are |
+| `office-front-wide.jpg` (and `-1000`) | `Outside1` | About, wide photo |
+| `staff-*.jpg` | `AmyFAV`, `JodiFAV`, `DebFAV`, `JoshFAV` | Attorney & Staff |
+| `office-sign-closeup.jpg` | `Outside6` | Attorney & Staff, In Memoriam |
+| `office-street-view.jpg` | `Outside3` | Contact, beside the map |
+| `social-share.jpg` | `Outside6` | Preview image when a page is shared |
 
-When the real photos arrive:
-
-1. Crop each to a 4:5 portrait, resize to 800 × 1000 px (about 100–150 KB), and save it over the
-   placeholder with the same file name.
-2. Put the photo markup back. Each spot has an HTML comment starting `HEADSHOT REMOVED FOR NOW` or
-   `STAFF HEADSHOTS REMOVED FOR NOW` with the exact markup to paste and how it should look:
-   - `index.html`, "Meet Your Attorney" section (Amy's portrait) and "The staff" section
-   - `staff.html`, Amy's attorney section and "Our staff" section
-3. The photo styles and animations (`.portrait`, `.bounds`, `.frame`, `.team`, `.shot`) are still in
-   `css/style.css` and `js/main.js`, so no CSS or JavaScript changes are needed.
+To replace a headshot, crop it to 4:5, resize to 1000 x 1250 px (about 100 to 200 KB) and save it over the
+same file name.
 
 ## Motion
 
